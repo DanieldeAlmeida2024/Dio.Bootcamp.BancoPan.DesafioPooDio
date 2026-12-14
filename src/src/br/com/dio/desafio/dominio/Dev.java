@@ -1,6 +1,7 @@
 package br.com.dio.desafio.dominio;
 
 import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Optional;
 // Identidade de Dev é a própria instância: coleções de progresso são mutáveis.
 import java.util.Set;
@@ -15,12 +16,13 @@ public class Dev {
             bootcamp.getDevsInscritos() == null) {
             throw new IllegalArgumentException("Bootcamp e suas coleções são obrigatórios");
         }
+        Set<Conteudo> conteudos = bootcamp.getConteudos();
+        if (conteudos.stream().anyMatch(Objects::isNull)) {
+            throw new IllegalArgumentException("Conteúdo do bootcamp não pode ser nulo");
+        }
         // Reinscrição não transforma conteúdo já concluído em tarefa pendente.
         // Mantém a ordem dos conteúdos e o progresso do mesmo Dev.
-        for (Conteudo conteudo : bootcamp.getConteudos()) {
-            if (conteudo == null) {
-                throw new IllegalArgumentException("Conteúdo do bootcamp não pode ser nulo");
-            }
+        for (Conteudo conteudo : conteudos) {
             if (!conteudosConcluidos.contains(conteudo)) {
                 conteudosInscritos.add(conteudo);
             }

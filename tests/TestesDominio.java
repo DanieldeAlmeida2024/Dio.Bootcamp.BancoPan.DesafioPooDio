@@ -64,6 +64,17 @@ public final class TestesDominio {
         rejeitar(() -> aluno.inscreverBootcamp(null), "Bootcamp nulo não pode causar NPE");
 
         Curso novo = new Curso("Tópico novo", "Adicionado ao cronograma", 3);
+        Bootcamp invalido = new Bootcamp();
+        invalido.getConteudos().add(novo);
+        invalido.getConteudos().add(null);
+        rejeitar(() -> aluno.inscreverBootcamp(invalido), "Bootcamp com conteúdo nulo deve ser recusado");
+        verificar(aluno.getConteudosInscritos().isEmpty(),
+            "Uma inscrição rejeitada não pode deixar conteúdo pendente");
+        verificar(!invalido.getDevsInscritos().contains(aluno),
+            "Uma inscrição rejeitada não pode matricular o aluno");
+        verificar(aluno.getConteudosConcluidos().size() == 2 && aluno.calcularTotalXp() == 90.0,
+            "Uma inscrição rejeitada deve preservar o progresso anterior");
+
         bootcamp.getConteudos().add(novo);
         aluno.inscreverBootcamp(bootcamp);
         verificar(aluno.getConteudosInscritos().size() == 1 &&
