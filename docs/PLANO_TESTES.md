@@ -5,6 +5,7 @@
 - T02: tratamento de valor inválido.
 - T03: validação de comportamento do domínio.
 - T04: documentação, escopo e arquitetura legíveis.
+- T05: bootcamp com um curso válido seguido de um item nulo. A inscrição deve falhar, preservar os conteúdos concluídos e o XP e manter a fila e o cadastro de alunos sem alterações.
 
 ```bash
 mkdir -p saida

@@ -25,6 +25,7 @@ Compile as fontes a partir de um clone limpo. A pasta `saida/` é gerada pelos c
 
 - Os construtores de `Curso` e `Mentoria` agora utilizam os argumentos recebidos.
 - Cargas horárias inválidas são rejeitadas.
+- Quando o bootcamp contém um item nulo, a inscrição é rejeitada antes de alterar a fila de conteúdos do aluno.
 - `Dev` usa identidade de objeto, evitando que a alteração dos conjuntos de conteúdos quebre a inscrição armazenada em `HashSet`.
 - A demonstração continua um programa de console, sem banco de dados ou API.
 
