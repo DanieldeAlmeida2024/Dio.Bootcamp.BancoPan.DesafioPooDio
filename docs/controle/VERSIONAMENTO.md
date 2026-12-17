@@ -23,3 +23,7 @@ Seis arquivos `.class` gerados foram retirados do Git. O README e o [plano de te
 ## 1.1.0 documental — inscrição com conteúdo inválido (14/12/2026)
 
 `Dev.inscreverBootcamp` verifica todos os conteúdos antes de alterar a fila. O teste T05 do [plano vigente](../PLANO_TESTES.md) cobre o caso em que um item nulo vem depois de um curso válido e verifica a fila, o cadastro de alunos e o XP. O [diagrama de sequência](../uml/02_sequencia.puml) continua representando o caminho de uma inscrição válida.
+
+## Runtime das ações do CI · 17/12/2026
+
+Checkout 7.0.1 e setup-java 6.3.0 executam em Node.js 24. O workflow usa Temurin 17 para compilar as fontes e rodar a suíte de domínio, com anotações do compilador habilitadas.
